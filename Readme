@@ -1,1 +1,48 @@
+# Countdown Timers
 
+Native iOS 17+ countdown app and configurable WidgetKit extension. The shared
+Swift package contains the timer model, countdown presentation rules, and
+storage logic.
+
+## Build and verify
+
+Use macOS with Xcode 16 or newer, an installed iOS simulator, and XcodeGen
+(`brew install xcodegen`). Run these commands from the repository root.
+
+```sh
+swift test
+python3 -m unittest discover -s Tests/Preflight
+scripts/ios.sh build
+scripts/ios.sh test
+scripts/ios.sh preflight
+```
+
+Set `IOS_DESTINATION` if your simulator differs from the script default.
+The build script generates the Xcode project and assigns a fresh build number
+to the app and extension together. To work in Xcode, run `xcodegen generate`
+and open `CountdownTimers.xcodeproj`. The iOS workflow runs simulator tests
+and inspects a fresh, unsigned Release archive.
+
+## App Store submission
+
+Apple App Store submission and distribution are in scope. A signed archive
+requires an Apple Developer team with the specified bundle identifiers, both
+App Groups on both targets, and iCloud key-value storage on the app target.
+Verify the legacy App Group is provisioned for upgrades. On physical devices,
+verify iCloud adoption across two signed-in devices, background and foreground
+notifications, share sheet, widget selection/deletion, and migration from an
+install that uses the old App Group.
+
+Set `COUNTDOWN_PRIVACY_URL` and `COUNTDOWN_SUPPORT_URL` to the public production
+pages, then run `scripts/ios.sh archive DEVELOPMENT_TEAM=YOURTEAMID` with signing
+configured. Keep those URLs identical in App Store Connect and verify the
+support page has a working contact route. The privacy policy must cover local
+timer storage, iCloud sync, notifications, emoji-keyboard detection, data
+deletion and retention, and any user-directed sharing. Review App Privacy
+answers against actual data flow and current Apple guidance. Inspect both
+privacy manifests and exclude internal specifications from the archive.
+A successful preflight checks packaging and declarations. App Store review
+and approval are separate submission outcomes.
+
+The home footer exposes Settings, Privacy Policy, and Support. iCloud sync
+replaces manual import and export.

@@ -66,19 +66,11 @@ While the app is active, `TimerStore` SHALL monitor the next recurring target de
 - **THEN** `targetDate` is not changed
 
 ### Requirement: Past recurring dates are normalized before persistence
-When an edited timer or newly accepted imported timer has `recurrence != .none` and a target date at or before the current time, `TimerStore` SHALL advance the target repeatedly to the next future occurrence before saving or scheduling it. Existing local timers SHALL continue to win duplicate-id imports, and past non-recurring dates SHALL remain unchanged.
+When an added or edited timer has `recurrence != .none` and a target date at or before the current time, `TimerStore` SHALL advance the target repeatedly to the next future occurrence before saving or scheduling it. Past non-recurring dates SHALL remain unchanged.
 
 #### Scenario: User saves an edited recurring timer with a past date
 - **WHEN** an edited recurring timer is submitted with a target date in the past
 - **THEN** the saved target date is its next future recurrence and its notification is scheduled for recurring delivery
-
-#### Scenario: Import adds a recurring timer with a past date
-- **WHEN** an imported recurring timer has a new id and a target date in the past
-- **THEN** the imported timer is added with its target advanced to the next future occurrence
-
-#### Scenario: Import contains a past recurring timer with an existing id
-- **WHEN** an imported recurring timer has the same id as a local timer
-- **THEN** the local timer remains unchanged under the existing duplicate-id rule
 
 #### Scenario: User saves a non-recurring timer with a past date
 - **WHEN** an edited timer has `recurrence == .none` and a target date in the past

@@ -72,15 +72,15 @@ The unit test suite SHALL include tests that verify the expiry detection logic d
 - **THEN** the expiry check returns `false` (recurring timers never show the completion view)
 
 ### Requirement: Foreground recurrence and normalization behavior is covered by automated tests
-The automated test suite SHALL verify that recurring timers advance when their target is reached while the app remains active, that app/widget display logic derives a future occurrence from a stale recurring date, and that edit/import persistence normalizes past recurring dates without changing past non-recurring dates or duplicate-id precedence. Time-dependent tests SHALL use an explicit reference time or controllable clock rather than wall-clock delays.
+The automated test suite SHALL verify that recurring timers advance when their target is reached while the app remains active, that app/widget display logic derives a future occurrence from a stale recurring date, and that editing a timer normalizes past recurring dates and preserves past non-recurring dates. Time-dependent tests SHALL use an explicit reference time or controllable clock rather than wall-clock delays.
 
 #### Scenario: Active recurring timer reaches its deadline
 - **WHEN** the recurrence monitor is tested with a controllable clock advanced through the earliest recurring deadline
 - **THEN** the timer advances to a future occurrence and persistence, notification-rescheduling, and widget-reload effects are requested once
 
-#### Scenario: Past recurring edit and import are tested
-- **WHEN** edited and imported recurring timers are normalized against a fixed reference time
-- **THEN** each new accepted timer advances to the expected future occurrence while past non-recurring and duplicate local timers remain unchanged
+#### Scenario: Past recurring edits are tested
+- **WHEN** edited timers are normalized against a fixed reference time
+- **THEN** each past recurring timer advances to the expected future occurrence while past non-recurring timers remain unchanged
 
 ### Requirement: App Store submission resources receive automated preflight verification
 Automated preflight checks SHALL lint both privacy manifests, verify their target-specific API categories and reasons, inspect a fresh Release archive for one manifest in each executable bundle, and fail if internal `spec.md` documentation is present in the app or embedded extension package.
@@ -94,11 +94,11 @@ Automated preflight checks SHALL lint both privacy manifests, verify their targe
 - **THEN** preflight fails with a message identifying the incorrect bundle or resource
 
 ### Requirement: Footer policy and support actions are covered by UI tests
-The UI test suite SHALL verify that the home footer menu remains accessible and exposes Export Timers, Import Timers, Privacy Policy, and Support actions with stable accessibility identifiers.
+The UI test suite SHALL verify that the home footer menu remains accessible and exposes Settings, Privacy Policy, and Support actions with stable accessibility identifiers.
 
 #### Scenario: Footer menu actions are queried by UI automation
 - **WHEN** the UI test opens the home footer menu
-- **THEN** all four actions exist and are hittable without depending on an external browser response
+- **THEN** all three actions exist and are hittable without depending on an external browser response, and manual import and export actions are absent
 
 ### Requirement: Configurable countdown display policy is covered by automated tests
 The automated suite SHALL cover the pure display-policy boundaries, default and persisted settings behavior, footer Settings access, and deterministic propagation to app and widget displays. Time-dependent cases SHALL use fixed remaining durations or explicit reference times.
@@ -121,7 +121,7 @@ The automated suite SHALL cover the pure display-policy boundaries, default and 
 
 #### Scenario: UI test opens Settings from the footer
 - **WHEN** UI automation opens the footer menu
-- **THEN** Export Timers, Import Timers, Privacy Policy, Support, and Settings are hittable and Settings exposes the default-off toggle through stable identifiers
+- **THEN** Privacy Policy, Support, and Settings are hittable and Settings exposes the default-off toggle through stable identifiers
 
 #### Scenario: App and widget fixtures use an explicit policy
 - **WHEN** automated fixtures validate a 42-hour app, detail/share, or widget countdown

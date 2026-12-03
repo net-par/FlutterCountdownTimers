@@ -19,11 +19,11 @@ The main app and widget extension SHALL each include a valid `PrivacyInfo.xcpriv
 - **THEN** it declares App Group UserDefaults reason `1C8F.1`, does not declare active-keyboards access, and declares no tracking or collected data types
 
 ### Requirement: Home screen provides accessible policy and support links
-The existing home footer menu SHALL retain its Export Timers and Import Timers actions and SHALL additionally expose labeled Privacy Policy and Support links. The menu trigger SHALL have a descriptive accessibility label. Both destinations SHALL be final, public HTTPS URLs with no authentication or placeholder content, and each link SHALL have a stable accessibility identifier.
+The home footer menu SHALL expose labeled Settings, Privacy Policy, and Support actions. The app SHALL use iCloud timer sync without manual import or export actions. The menu trigger SHALL have a descriptive accessibility label. Both destinations SHALL be final, public HTTPS URLs with no authentication or placeholder content, and each link SHALL have a stable accessibility identifier.
 
 #### Scenario: User opens the home footer menu
 - **WHEN** the user opens the footer overflow menu
-- **THEN** Export Timers, Import Timers, Privacy Policy, and Support actions are all visible and available
+- **THEN** Settings, Privacy Policy, and Support actions are all visible and available
 
 #### Scenario: User opens Privacy Policy
 - **WHEN** the user activates Privacy Policy
@@ -34,7 +34,7 @@ The existing home footer menu SHALL retain its Export Timers and Import Timers a
 - **THEN** the system opens the configured public HTTPS support page containing a current contact route
 
 ### Requirement: App Store metadata matches the submitted app
-Before submission, App Store Connect SHALL use the same production Privacy Policy and Support URLs exposed by the app. App Privacy answers SHALL report Data Not Collected only while the submitted app and embedded dependencies transmit no user or device data off-device for retention, and the privacy policy SHALL accurately describe local timer storage, notifications, emoji-keyboard detection, user-directed exports, and retention/deletion behavior.
+Before submission, App Store Connect SHALL use the same production Privacy Policy and Support URLs exposed by the app. App Privacy answers SHALL report Data Not Collected only while the submitted app and embedded dependencies transmit no user or device data off-device for retention, and the privacy policy SHALL accurately describe local timer storage, notifications, emoji-keyboard detection, iCloud sync and user-directed sharing, and retention/deletion behavior.
 
 #### Scenario: Release metadata is reviewed
 - **WHEN** a build is prepared for App Store review
